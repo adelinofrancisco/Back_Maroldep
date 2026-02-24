@@ -1,0 +1,17 @@
+Agora, execute:
+
+bash
+Copiar
+Editar
+docker-compose up --build
+Se precisar rodar o Celery, abra um novo terminal e rode:
+
+bash
+Copiar
+Editar
+docker-compose exec django celery -A backend worker --loglevel=info
+ 
+
+
+ # 1. Criar a imagem do Django
+docker build -t django_app .

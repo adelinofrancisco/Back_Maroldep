@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confirmação de E-mail — MarolDep</title>
+    <link href="{% static 'css/main.css' %}" rel="stylesheet" />
+    <style>
+        /* Paleta MarolDep */
+        :root {
+            --marol-red: #D71920;    /* vermelho principal */
+            --marol-dark: #2c2c2c;   /* cinza escuro */
+            --marol-light: #f8f9fa;  /* fundo claro */
+            --success-green: #28a745;
+            --error-red: #ffc107; /* amarelo/laranja para destaque de erro */
+        }
+
+        body {
+            font-family: 'Roboto', Arial, sans-serif;
+            background-color: var(--marol-light);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            background: var(--marol-red);
+            color: #fff;
+            border-radius: 12px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+            max-width: 540px;
+            width: 92%;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .logo {
+            margin-bottom: 20px;
+        }
+
+        .logo img {
+            max-width: 300px;
+        }
+
+        .status-icon {
+            font-size: 64px;
+            margin-bottom: 20px;
+        }
+
+        .success {
+            color: #fff; /* ícone branco em fundo vermelho */
+        }
+
+        .error {
+            color: var(--error-red); /* contraste amarelo/laranja */
+        }
+
+        h1 {
+            font-size: 26px;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        p {
+            font-size: 16px;
+            line-height: 1.5;
+            margin-bottom: 18px;
+        }
+
+        .highlight {
+            font-size: 17px;
+            font-weight: 600;
+            margin-top: 10px;
+            color: #fff;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+
+        a.btn {
+            text-decoration: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            font-size: 15px;
+            font-weight: bold;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        a.btn-primary {
+            background-color: #fff;
+            color: var(--marol-red);
+        }
+        a.btn-primary:hover {
+            background-color: #f1f1f1;
+        }
+
+        a.btn-secondary {
+            background-color: var(--marol-dark);
+            color: #fff;
+        }
+        a.btn-secondary:hover {
+            background-color: #000;
+        }
+
+        .extra-info {
+            font-size: 14px;
+            margin-top: 25px;
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">
+            <!-- Ajustar para o caminho correto da logo -->
+            <img src="{% static 'img/logo lateral white.png' %}" alt="MarolDep">
+        </div>
+
+        {% if success %}
+            <div class="status-icon success">✔️</div>
+            <h1>Confirmação Concluída!</h1>
+            <p>{{ message }}</p>
+            <p class="highlight">Entraremos em contacto em breve.</p>
+        {% else %}
+            <div class="status-icon error">❌</div>
+            <h1>Ocorreu um problema</h1>
+            <p>{{ message }}</p>
+        {% endif %}
+
+        <div class="btn-group">
+            <a href="https://www.maroldep.ao/vagas" class="btn btn-primary">Nova Candidatura</a>
+            <a href="https://www.maroldep.ao" class="btn btn-secondary">Página Inicial</a>
+        </div>
+
+        <div class="extra-info">
+            <p>Obrigado por usar a <strong>MarolDep</strong>.<br>
+            Se tiver dúvidas, entre em contacto com o nosso suporte.</p>
+        </div>
+    </div>
+</body>
+</html>
